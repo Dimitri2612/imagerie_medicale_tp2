@@ -20,7 +20,7 @@ def main():
     J = translate_image(I, 70, -30)  # translation de I pour créer J
     
     # Enregistrement par translation
-    p, q = register_translation_ssd(I, J, alpha=1e-3, max_iter=10000, tol=1e-9)
+    p, q = register_translation_ssd(J, I, alpha=1e-7, max_iter=10000, tol=1e-9)
     
     print(f"Vecteur de translation optimal : (p={p}, q={q})")
     

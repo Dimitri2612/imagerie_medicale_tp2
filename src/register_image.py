@@ -13,8 +13,8 @@ def gradient_ssd(I_t, J):
     # I_t : image I déjà translatée du vecteur courant (p, q) ; J : image fixe
     g0, g1 = np.gradient(I_t)   # dérivées de I_t selon l'axe 0 puis l'axe 1
     diff = I_t - J              # I_t - J
-    dE_dp = 2 * np.sum(g0 * diff)  # dérivée de l'énergie ssd par rapport à p
-    dE_dq = 2 * np.sum(g1 * diff)  # dérivée de l'énergie ssd par rapport à q
+    dE_dp = -2 * np.sum(g0 * diff)  # dérivée de l'énergie ssd par rapport à p
+    dE_dq = -2 * np.sum(g1 * diff)  # dérivée de l'énergie ssd par rapport à q
     return dE_dp, dE_dq
 
 
